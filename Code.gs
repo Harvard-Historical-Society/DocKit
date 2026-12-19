@@ -12,7 +12,8 @@
 // const DOCKIT_VERSION = "V1.8.32"; // Expose generateZwsBoundaries publicly
 // const DOCKIT_VERSION = "V1.8.33"; // Include choice description in getDriveLabelChoices
 // const DOCKIT_VERSION = "V1.8.34"; // 
-const DOCKIT_VERSION = "V1.8.35"; // Audit fixes
+// const DOCKIT_VERSION = "V1.8.35"; // Audit fixes
+const DOCKIT_VERSION = "V1.8.36"; // Sync header docs with public functions
 
 /**************************************************************************************************
  * Library inserted in Apps Scripts as DocKit - has the following public functions:
@@ -26,6 +27,8 @@ const DOCKIT_VERSION = "V1.8.35"; // Audit fixes
  *    - Copies all elements from a source container into a target container (e.g., footers).
  * hexToRgb(hex, defaultHex)
  *    - Converts standard hex color strings (e.g., "#ffffff") into decimal RGB objects for Docs API.
+ * getDrivePreviewUrl(fileIdOrUrl)
+ *    - Converts a Drive File ID or Drive URL into a standardized preview URL.
  * 
  * --- ZERO-WIDTH SPACE (ZWS) PLACEHOLDER UTILITIES ---
  * generateZwsBoundaries(placeholder)
@@ -51,7 +54,15 @@ const DOCKIT_VERSION = "V1.8.35"; // Audit fixes
  * 
  * --- ID GENERATION UTILITIES ---
  * generateCompactItemId(prefix, timeZone)
- *    - Generates a 10-char Crockford Base-32 date-coded ID (e.g., "H.26M.3K8M").
+ *    - Generates a compact Crockford Base-32 date-coded ID (e.g., "H.26M.3K8M").
+ * 
+ * --- DRIVE LABELS ---
+ * getDriveLabelChoices(labelId, fieldId, cacheKey)
+ *    - Fetches the dropdown choices (with badge colors) for a Drive Label field, cached for 6 hours.
+ * clearDriveLabelCache(cacheKeys)
+ *    - Clears cached Drive Label dropdown choices from DocKit's internal ScriptCache.
+ * getDriveFileLabels(fileId, labelId)
+ *    - Retrieves a file's applied field values for a given Drive Label, or null if unavailable.
  * 
  * --- SHARING & PERMISSIONS ---
  * checkSharingRules(fileIds, targetRules, definedGroups, ignoredEmails)
